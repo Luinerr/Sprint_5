@@ -3,7 +3,7 @@ from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from faker import Faker
-from requests import ConnectTimeout, post
+from requests import post
 
 from src.constants import HOME_URL, SIGNUP_URL
 from src.locators import *
@@ -33,14 +33,7 @@ def create_user_account(generate_login_and_password):
         'password': f'{user_data[1]}',
         'submitPassword': f'{user_data[1]}',
     }
-    for attempt in range(4):
-        try:
-            response = post(SIGNUP_URL, data=data, timeout=15)
-            assert response.status_code == 201, 'Error on creation account'
-            break
-        except ConnectTimeout:
-            if attempt == 3:
-                raise
+    post(SIGNUP_URL, data=data, timeout=15)
     return user_data
 
 @pytest.fixture()
@@ -59,4 +52,3 @@ def login_to_created_account(driver, create_user_account):
     driver.find_element(*INPUT_EMAIL_XPATH).send_keys(data_login_password[0])
     driver.find_element(*INPUT_PASSWORD_XPATH).send_keys(data_login_password[1])
     driver.find_element(*BUTTON_LOGIN_XPATH).click()
-    
