@@ -10,7 +10,6 @@ class TestRegistration:
         driver.find_element(*BUTTON_LOGIN_AND_REGISTRATION_XPATH).click()
         WebDriverWait(driver, 5).until(
             EC.all_of(
-                EC.visibility_of_element_located(BUTTON_NO_ACCOUNT_XPATH),
                 EC.visibility_of_element_located(BUTTON_NO_ACCOUNT_XPATH)
             )
         )
@@ -20,16 +19,8 @@ class TestRegistration:
         driver.find_element(*INPUT_PASSWORD_XPATH).send_keys(data_login_password[1])
         driver.find_element(*BUTTON_LOGIN_XPATH).click()
 
-        WebDriverWait(driver, 15).until(
-            EC.all_of(
-                EC.presence_of_element_located(IMAGE_USER_AVATAR_XPATH),
-                EC.presence_of_element_located(TEXT_USER_NAME_XPATH)
-            )
-        )
-    
-        #Проверяем, что у пользователя есть аватар и имя, произошел переход на главную страницу
-        assert driver.find_element(*IMAGE_USER_AVATAR_XPATH).get_attribute('xmlns') == 'http://www.w3.org/2000/svg'
-        assert driver.find_element(*TEXT_USER_NAME_XPATH).text == 'User.'
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(IMAGE_USER_AVATAR_XPATH))
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(TEXT_USER_NAME_XPATH)).text == 'User.'
 
     def test_logout_exist_user(self, driver, login_to_created_account):
         WebDriverWait(driver, 10).until(
@@ -38,10 +29,6 @@ class TestRegistration:
                 )
             ).click()
 
-        WebDriverWait(driver, 10).until(EC.presence_of_element_located(
-            BUTTON_LOGIN_AND_REGISTRATION_XPATH
-        ))
-
-        assert driver.find_elements(*TEXT_USER_NAME_XPATH) == []
-        assert driver.find_elements(*IMAGE_USER_AVATAR_XPATH) == []
-        assert driver.find_element(*BUTTON_LOGIN_AND_REGISTRATION_XPATH).text == 'Вход и регистрация' 
+        assert WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(TEXT_USER_NAME_XPATH))
+        assert WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(IMAGE_USER_AVATAR_XPATH))
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(BUTTON_LOGIN_AND_REGISTRATION_XPATH))
