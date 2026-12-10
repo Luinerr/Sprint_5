@@ -29,6 +29,6 @@ class TestRegistration:
                 )
             ).click()
 
-        assert WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(TEXT_USER_NAME_XPATH))
-        assert WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(IMAGE_USER_AVATAR_XPATH))
+        assert WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(TEXT_USER_NAME_XPATH)) is True
+        assert WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(IMAGE_USER_AVATAR_XPATH)) is True
         assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(BUTTON_LOGIN_AND_REGISTRATION_XPATH))
