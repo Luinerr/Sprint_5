@@ -4,6 +4,8 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from faker import Faker
 from requests import ConnectTimeout, post
+
+from src.constants import HOME_URL, SIGNUP_URL
 from src.locators import *
 
 
@@ -15,7 +17,7 @@ def driver():
 
 @pytest.fixture(autouse=True)
 def open_main_page(driver):
-    driver.get('https://qa-desk.education-services.ru')
+    driver.get(HOME_URL)
 
 @pytest.fixture()
 def generate_login_and_password():
@@ -26,7 +28,6 @@ def generate_login_and_password():
 @pytest.fixture()
 def create_user_account(generate_login_and_password):
     user_data = generate_login_and_password
-    url = 'https://qa-desk.education-services.ru/api/signup'
     data = {
         'email': f'{user_data[0]}',
         'password': f'{user_data[1]}',
@@ -34,7 +35,7 @@ def create_user_account(generate_login_and_password):
     }
     for attempt in range(4):
         try:
-            response = post(url, data=data, timeout=15)
+            response = post(SIGNUP_URL, data=data, timeout=15)
             assert response.status_code == 201, 'Error on creation account'
             break
         except ConnectTimeout:

@@ -4,6 +4,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from faker import Faker
 
+from src.constants import HOME_URL
 from src.helpers import keep_digits
 from src.locators import *
 
@@ -64,7 +65,7 @@ class TestCreateAdvertisement:
         driver.find_element(*BUTTON_SUBMIT_PRODUCT_XPATH).click()
         
         #Переходим на страницу пользователя и проверяем созданное объявление
-        WebDriverWait(driver, 10).until(EC.url_to_be("https://qa-desk.education-services.ru/"))
+        WebDriverWait(driver, 10).until(EC.url_to_be(HOME_URL))
         driver.find_element(*BUTTON_OPEN_PROFILE_XPATH).click()
 
         card_element = WebDriverWait(driver, 5).until(
