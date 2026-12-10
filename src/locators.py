@@ -1,27 +1,31 @@
-BUTTON_LOGIN_AND_REGISTRATION_XPATH = "//div[contains(@class, 'header_flexRow')]/button[contains(@class, 'buttonSecondary')]"
-BUTTON_CREATE_ADVERTISEMENT_XPATH = "//div[contains(@class, 'header_flexRow')]/button[contains(@class, 'buttonPrimary')]"
-BUTTON_NO_ACCOUNT_XPATH = "//div[contains(@class, 'popUp_buttonRow')]/button[contains(@class, 'buttonSecondary')]"
-BUTTON_CREATE_ACCOUNT_XPATH = "//div[contains(@class, 'popUp_button')]/button[@type='submit']"
-BUTTON_LOGIN_XPATH = "//div[contains(@class, 'popUp_button')]/button[@type='submit']"
-BUTTON_LOGOUT_XPATH = "//div[contains(@class, 'columnSmall')]/button[contains(@class, 'spanGlobal')]"
-BUTTON_OPEN_DROPDOWN_MENU_CITY_XPATH = "//div[input[@name='city']]/button"
-BUTTON_OPEN_DROPDOWN_MENU_CATEGORY_XPATH = "//div[input[@name='category']]/button"
-BUTTON_SUBMIT_PRODUCT_XPATH = "//button[@type='submit']"
-BUTTON_OPEN_PROFILE_XPATH = "//button[@class='circleSmall']"
-BUTTONS_DROPDOWN_MENU_CATEGORY_XPATH = "//input[@name='category']/ancestor::div[contains(@class, 'dropDownMenu_dropMenu')]/div/button[contains(@class, 'dropDownMenu_btn')]"
-BUTTONS_DROPDOWN_MENU_CITY_XPATH = "//input[@name='city']/ancestor::div[contains(@class, 'dropDownMenu_dropMenu')]/div/button[contains(@class, 'dropDownMenu_btn')]"
-RADIOBUTTONS_QUALITY_XPATH = "//div[contains(@class, 'radioUnput_inputRegular')]"
-WINDOW_AD_WITHOUD_LOGIN_XPATH = "//form[contains(@class, 'popUp_shell')]//h1[@class='h1']"
-INPUT_EMAIL_XPATH = "//input[@name='email']"
-INPUT_PASSWORD_XPATH = "//input[@name='password']"
-INPUT_REPEAT_PASSWORD_XPATH = "//input[@name='submitPassword']"
-INPUT_NAME_PRODUCT_XPATH = "//input[@name='name']"
-INPUT_DESCRIPTION_PRODUCT_XPATH = "//textarea[@name='description']"
-INPUT_PRICE_PRODUCT_XPATH = "//input[@name='price']"
-IMAGE_USER_AVATAR_XPATH = "//*[local-name()='svg' and contains(@class, 'svgSmall')]"
-TEXT_USER_NAME_XPATH = "//*[contains(@class, 'profileText')]"
-ERROR_EMAIL_XPATH = "//div[contains(@class, 'input_inputError') and ./input[@name='email']]"
-ERROR_TEXT_UNDER_MAIL = f"{ERROR_EMAIL_XPATH}/../following-sibling::span[contains(@class, 'input_span')]"
-ERROR_PASSWORD_XPATH = "//div[contains(@class, 'input_inputError') and ./input[@name='password']]"
-ERROR_SUBMIT_PASSWORD_XPATH = "//div[contains(@class, 'input_inputError') and ./input[@name='submitPassword']]"
-CARD_SELF_PRODUCT_XPATH = "//div[@class='card']"
+from selenium.webdriver.common.by import By
+
+
+BUTTON_LOGIN_AND_REGISTRATION_XPATH = (By.XPATH, "//div[contains(@class, 'header_flexRow')]/button[contains(@class, 'buttonSecondary')]")
+BUTTON_CREATE_ADVERTISEMENT_XPATH = (By.XPATH, "//div[contains(@class, 'header_flexRow')]/button[contains(@class, 'buttonPrimary')]")
+BUTTON_NO_ACCOUNT_XPATH = (By.XPATH, "//div[contains(@class, 'popUp_buttonRow')]/button[contains(@class, 'buttonSecondary')]")
+BUTTON_CREATE_ACCOUNT_XPATH = (By.XPATH, "//div[contains(@class, 'popUp_button')]/button[@type='submit']")
+BUTTON_LOGIN_XPATH = (By.XPATH, "//div[contains(@class, 'popUp_button')]/button[@type='submit']")
+BUTTON_LOGOUT_XPATH = (By.XPATH, "//div[contains(@class, 'columnSmall')]/button[contains(@class, 'spanGlobal')]")
+BUTTON_OPEN_DROPDOWN_MENU_CITY_XPATH = (By.XPATH, "//div[input[@name='city']]/button")
+BUTTON_OPEN_DROPDOWN_MENU_CATEGORY_XPATH = (By.XPATH, "//div[input[@name='category']]/button")
+BUTTON_SUBMIT_PRODUCT_XPATH = (By.XPATH, "//button[@type='submit']")
+BUTTON_OPEN_PROFILE_XPATH = (By.XPATH, "//button[@class='circleSmall']")
+BUTTONS_DROPDOWN_MENU_CATEGORY_XPATH = (By.XPATH, "//input[@name='category']/ancestor::div[contains(@class, 'dropDownMenu_dropMenu')]/div/button[contains(@class, 'dropDownMenu_btn')]")
+BUTTONS_DROPDOWN_MENU_CITY_XPATH = (By.XPATH, "//input[@name='city']/ancestor::div[contains(@class, 'dropDownMenu_dropMenu')]/div/button[contains(@class, 'dropDownMenu_btn')]")
+RADIOBUTTONS_QUALITY_XPATH = (By.XPATH, "//div[contains(@class, 'radioUnput_inputRegular')]")
+WINDOW_AD_WITHOUD_LOGIN_XPATH = (By.XPATH, "//form[contains(@class, 'popUp_shell')]//h1[@class='h1']")
+INPUT_EMAIL_XPATH = (By.XPATH, "//input[@name='email']")
+INPUT_PASSWORD_XPATH = (By.XPATH, "//input[@name='password']")
+INPUT_REPEAT_PASSWORD_XPATH = (By.XPATH, "//input[@name='submitPassword']")
+INPUT_NAME_PRODUCT_XPATH = (By.XPATH, "//input[@name='name']")
+INPUT_DESCRIPTION_PRODUCT_XPATH = (By.XPATH, "//textarea[@name='description']")
+INPUT_PRICE_PRODUCT_XPATH = (By.XPATH, "//input[@name='price']")
+IMAGE_USER_AVATAR_XPATH = (By.XPATH, "//*[local-name()='svg' and contains(@class, 'svgSmall')]")
+TEXT_USER_NAME_XPATH = (By.XPATH, "//*[contains(@class, 'profileText')]")
+_ERROR_EMAIL_SELECTOR = "//div[contains(@class, 'input_inputError') and ./input[@name='email']]"
+ERROR_EMAIL_XPATH = (By.XPATH, _ERROR_EMAIL_SELECTOR)
+ERROR_TEXT_UNDER_MAIL = (By.XPATH, f"{_ERROR_EMAIL_SELECTOR}/../following-sibling::span[contains(@class, 'input_span')]")
+ERROR_PASSWORD_XPATH = (By.XPATH, "//div[contains(@class, 'input_inputError') and ./input[@name='password']]")
+ERROR_SUBMIT_PASSWORD_XPATH = (By.XPATH, "//div[contains(@class, 'input_inputError') and ./input[@name='submitPassword']]")
+CARD_SELF_PRODUCT_XPATH = (By.XPATH, "//div[@class='card']")
