@@ -11,7 +11,7 @@ from src.locators import *
 class TestCreateAdvertisement:
 
     def test_create_advertisement_not_auth_user(self, driver):
-        driver.find_element(*BUTTON_CREATE_ADVERTISEMENT_XPATH).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(BUTTON_CREATE_ADVERTISEMENT_XPATH)).click()
         WebDriverWait(driver, 5).until(
             EC.visibility_of_element_located(
                 WINDOW_AD_WITHOUD_LOGIN_XPATH
@@ -24,7 +24,7 @@ class TestCreateAdvertisement:
         faker = Faker('ru_RU')
 
         #Открываем страницу с созданием карточки товара
-        driver.find_element(*BUTTON_CREATE_ADVERTISEMENT_XPATH).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(BUTTON_CREATE_ADVERTISEMENT_XPATH)).click()
 
         #Заполняем поля название,описание и цена
         name = faker.word()

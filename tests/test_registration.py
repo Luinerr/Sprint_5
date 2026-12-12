@@ -10,7 +10,7 @@ class TestRegistration:
 
     def test_registration_successfull_completion(self, driver, generate_login_and_password):
         #Открываем вход и регистрация, открываем форму регистрации
-        driver.find_element(*BUTTON_LOGIN_AND_REGISTRATION_XPATH).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(BUTTON_LOGIN_AND_REGISTRATION_XPATH)).click()
         WebDriverWait(driver, 5).until(
             EC.visibility_of_element_located(
                 BUTTON_NO_ACCOUNT_XPATH
@@ -40,7 +40,7 @@ class TestRegistration:
     @pytest.mark.parametrize('data_list_mail_password', generate_mail_invalid_mask())
     def test_registration_invalid_mask_email(self, driver, data_list_mail_password):
         #Открываем вход и регистрация, открываем форму регистрации
-        driver.find_element(*BUTTON_LOGIN_AND_REGISTRATION_XPATH).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(BUTTON_LOGIN_AND_REGISTRATION_XPATH)).click()
         WebDriverWait(driver, 5).until(
             EC.visibility_of_element_located(
                 BUTTON_NO_ACCOUNT_XPATH
@@ -72,7 +72,7 @@ class TestRegistration:
 
     def test_registration_excist_user_error(self, driver, create_user_account):
         #Открываем вход и регистрация, открываем форму регистрации
-        driver.find_element(*BUTTON_LOGIN_AND_REGISTRATION_XPATH).click()
+        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(BUTTON_LOGIN_AND_REGISTRATION_XPATH)).click()
         WebDriverWait(driver, 5).until(
             EC.visibility_of_element_located(
                 BUTTON_NO_ACCOUNT_XPATH
